@@ -1,5 +1,5 @@
 
-# 🚦 Page Load Indicator
+# 🚦 Page Load Indicator 🚦 
 
 A lightweight, privacy-first Chrome Extension that displays an **in-page loading progress bar** during full page reloads. Perfect for reducing user confusion and avoiding accidental double-clicks on slower or less responsive sites.
 
