@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Page Load Indicator</title>
+	<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+	<div class="header">
+		<span class="header-icon">🚦</span>
+		<span class="header-title">Page Load Indicator</span>
+	</div>
+
+	<div class="site-row">
+		<span id="domain" class="site-name">—</span>
+		<label class="switch" title="Enable/disable on this site">
+			<input type="checkbox" id="siteToggle" checked>
+			<span class="track"></span>
+		</label>
+	</div>
+	<div id="siteStatus" class="site-status">Enabled on this site</div>
+
+	<div class="divider"></div>
+
+	<div class="setting">
+		<label for="colorPicker">Color</label>
+		<div class="color-control">
+			<input type="color" id="colorPicker" value="#3498db">
+			<span id="colorHex" class="hex-label">#3498db</span>
+		</div>
+	</div>
+
+	<div class="setting">
+		<label for="heightSlider">Height <span id="heightVal">4</span>px</label>
+		<input type="range" id="heightSlider" min="2" max="8" value="4">
+	</div>
+
+	<div class="setting">
+		<label for="themeSelect">Theme</label>
+		<select id="themeSelect">
+			<option value="default">Default</option>
+			<option value="neon">Neon</option>
+			<option value="fire">Fire</option>
+			<option value="glassmorphism">Glass</option>
+			<option value="minimal">Minimal</option>
+		</select>
+	</div>
+
+	<div class="divider"></div>
+
+	<button id="openSettings" class="settings-btn">⚙ Full Settings</button>
+
+	<script src="popup.js"></script>
+</body>
+</html>
