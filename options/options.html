@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Page Load Indicator — Settings</title>
+	<link rel="stylesheet" href="options.css">
+</head>
+<body>
+	<!-- Live preview bar injected at top of page by options.js -->
+	<div id="previewBar"></div>
+
+	<div class="page">
+		<header class="page-header">
+			<span class="page-icon">🚦</span>
+			<div>
+				<h1 class="page-title">Page Load Indicator</h1>
+				<p class="page-subtitle">Settings &amp; customization</p>
+			</div>
+		</header>
+
+		<!-- Appearance -->
+		<section class="card">
+			<h2 class="section-title">Appearance</h2>
+
+			<div class="field">
+				<label class="field-label">Theme</label>
+				<div class="theme-grid" id="themeGrid">
+					<button class="theme-card active" data-theme="default">
+						<div class="theme-preview default-preview"></div>
+						<span>Default</span>
+					</button>
+					<button class="theme-card" data-theme="neon">
+						<div class="theme-preview neon-preview"></div>
+						<span>Neon</span>
+					</button>
+					<button class="theme-card" data-theme="fire">
+						<div class="theme-preview fire-preview"></div>
+						<span>Fire</span>
+					</button>
+					<button class="theme-card" data-theme="glassmorphism">
+						<div class="theme-preview glass-preview"></div>
+						<span>Glass</span>
+					</button>
+					<button class="theme-card" data-theme="minimal">
+						<div class="theme-preview minimal-preview"></div>
+						<span>Minimal</span>
+					</button>
+				</div>
+			</div>
+
+			<div class="field-row">
+				<div class="field">
+					<label class="field-label" for="colorPicker">Bar color</label>
+					<div class="color-row">
+						<input type="color" id="colorPicker" value="#3498db">
+						<span id="colorHex" class="hex">#3498db</span>
+					</div>
+					<p class="field-hint">Used for Default &amp; Minimal themes</p>
+				</div>
+
+				<div class="field">
+					<label class="field-label" for="darkColorPicker">Dark mode color</label>
+					<div class="color-row">
+						<input type="color" id="darkColorPicker" value="#64b5f6">
+						<span id="darkColorHex" class="hex">#64b5f6</span>
+					</div>
+					<p class="field-hint">Applied when auto dark mode is on</p>
+				</div>
+			</div>
+
+			<div class="field">
+				<label class="field-label" for="heightSlider">
+					Height <span id="heightVal" class="badge">4px</span>
+				</label>
+				<input type="range" id="heightSlider" min="2" max="10" value="4" class="slider">
+				<div class="range-labels"><span>2px</span><span>10px</span></div>
+			</div>
+
+			<div class="field">
+				<label class="field-label">Position</label>
+				<div class="radio-group">
+					<label class="radio-label">
+						<input type="radio" name="position" value="top" checked> Top
+					</label>
+					<label class="radio-label">
+						<input type="radio" name="position" value="bottom"> Bottom
+					</label>
+				</div>
+			</div>
+		</section>
+
+		<!-- Features -->
+		<section class="card">
+			<h2 class="section-title">Features</h2>
+
+			<div class="toggle-row">
+				<div class="toggle-info">
+					<span class="toggle-name">Auto dark mode</span>
+					<span class="toggle-desc">Switches to dark mode color when system prefers dark</span>
+				</div>
+				<label class="switch">
+					<input type="checkbox" id="autoTheme" checked>
+					<span class="track"></span>
+				</label>
+			</div>
+
+			<div class="toggle-row">
+				<div class="toggle-info">
+					<span class="toggle-name">SPA support</span>
+					<span class="toggle-desc">Shows bar on React, Vue, Next.js route transitions</span>
+				</div>
+				<label class="switch">
+					<input type="checkbox" id="spaSupport" checked>
+					<span class="track"></span>
+				</label>
+			</div>
+
+			<div class="toggle-row">
+				<div class="toggle-info">
+					<span class="toggle-name">Network badge</span>
+					<span class="toggle-desc">Warns when connection is slow (2G or slower)</span>
+				</div>
+				<label class="switch">
+					<input type="checkbox" id="networkBadge" checked>
+					<span class="track"></span>
+				</label>
+			</div>
+
+			<div class="toggle-row">
+				<div class="toggle-info">
+					<span class="toggle-name">Dev mode</span>
+					<span class="toggle-desc">Performance overlay with FCP, LCP, TTFB — press Alt+Shift+P to show</span>
+				</div>
+				<label class="switch">
+					<input type="checkbox" id="devMode">
+					<span class="track"></span>
+				</label>
+			</div>
+		</section>
+
+		<!-- Blocked sites -->
+		<section class="card">
+			<h2 class="section-title">Blocked Sites</h2>
+			<p class="section-desc">
+				The indicator is disabled on these domains. Add sites via right-click → "Toggle Page Load Indicator on this site".
+			</p>
+			<ul id="blockedList" class="blocked-list"></ul>
+			<p id="emptyState" class="empty-state">No sites blocked</p>
+		</section>
+
+		<p class="save-note" id="saveNote"></p>
+	</div>
+
+	<script src="options.js"></script>
+</body>
+</html>
